@@ -1,0 +1,53 @@
+# Example mapping configuration for dataset_from_mapping().
+#
+# For each canonical table, specify:
+#   file:    the source filename within data_dir
+#   columns: mapping of canonical_column_name -> source_column_name
+#
+# Only columns that differ from the canonical name need to be listed.
+
+patients:
+  file: patients_extract.csv
+  columns:
+    patient_id: person_key
+    birth_date: dob
+    sex: gender
+
+encounters:
+  file: visits_extract.csv
+  columns:
+    encounter_id: visit_key
+    patient_id: person_key
+    admission_time: admit_datetime
+    discharge_time: discharge_datetime
+    encounter_type: visit_type
+
+diagnoses:
+  file: diagnoses_extract.csv
+  columns:
+    patient_id: person_key
+    encounter_id: visit_key
+    diagnosis_time: dx_datetime
+    code: diagnosis_code
+    diagnosis_name: diagnosis_desc
+
+labs:
+  file: labs_extract.csv
+  columns:
+    patient_id: person_key
+    encounter_id: visit_key
+    result_time: result_datetime
+    test_code: loinc_code
+    test_name: test_desc
+    value_num: result_value
+    unit: result_unit
+
+medications:
+  file: medications_extract.csv
+  columns:
+    patient_id: person_key
+    encounter_id: visit_key
+    medication_time: order_datetime
+    medication_code: atc_code
+    medication_name: drug_desc
+    action: order_action
